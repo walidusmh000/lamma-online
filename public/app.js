@@ -104,7 +104,7 @@
 
   function copyInvite(code) {
     const url = `${window.location.origin}/?room=${code}`;
-    const txt = `تعال العب معنا في لَمّة أونلاين!\nكود الغرفة: ${code}\nالرابط: ${url}`;
+    const txt = `تعال العب معنا في Luzix Games!\nكود الغرفة: ${code}\nالرابط: ${url}`;
     navigator.clipboard?.writeText(txt).then(() => {
       toast('تم نسخ رابط الدعوة! الصقه في واتساب 📋');
       sfxOk();

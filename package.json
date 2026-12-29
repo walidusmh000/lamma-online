@@ -1,7 +1,7 @@
 {
   "name": "lamma-online",
   "version": "1.0.0",
-  "description": "منصة لَمّة — ألعاب جماعية عربية أونلاين مجانية للأصدقاء (حتى 10 لاعبين في الغرفة)",
+  "description": "منصة Luzix Games — ألعاب جماعية عربية أونلاين مجانية للأصدقاء (حتى 10 لاعبين في الغرفة)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

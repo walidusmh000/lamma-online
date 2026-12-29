@@ -130,10 +130,12 @@ button, input, select { font-family: inherit; color: inherit; }
   border: 2.5px solid var(--border);
   border-radius: 13px;
   box-shadow: 3px 3px 0 var(--coral), 5px 5px 0 var(--shadow);
-  padding: 3px 13px;
-  font-size: 22px;
+  padding: 4px 13px;
+  font-size: 18px;
   font-weight: 900;
-  transform: rotate(-2deg);
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+  transform: rotate(-1.5deg);
 }
 .logo-sub { font-size: 12px; font-weight: 800; color: var(--muted); }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }

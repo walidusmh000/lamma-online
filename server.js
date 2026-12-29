@@ -887,5 +887,5 @@ setInterval(() => {
 }, 10 * 60 * 1000);
 
 server.listen(PORT, () => {
-  console.log(`Lamma Online server listening on http://localhost:${PORT}`);
+  console.log(`Luzix Games server listening on http://localhost:${PORT}`);
 });

@@ -1,4 +1,4 @@
-// Rich, verified Arabic content banks for Lamma Online
+// Rich, verified Arabic content banks for Luzix Games
 
 const BARA_WORDS = {
   'أكل': [
