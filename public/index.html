@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>لَمّة أونلاين | العب مع أصدقائك عن بُعد مجاناً</title>
+  <meta name="description" content="ألعاب جماعية عربية أونلاين مجانية بالكامل — كل واحد من جواله بكود غرفة واحد حتى 10 لاعبين." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFD147' stroke='%23181829' stroke-width='5'/%3E%3Ctext x='32' y='44' font-size='32' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23181829'%3Eل%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="logo" id="brandBtn">
+        <span class="logo-badge">لَمّة</span>
+        <span class="logo-sub">أونلاين • مجاناً</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="room-chip hidden" id="roomChip" title="نسخ رابط الغرفة">
+          <span>كود:</span>
+          <strong id="roomCodeBadge">----</strong>
+          <span>📋</span>
+        </button>
+        <button class="icon-btn" id="soundBtn" title="الصوت">🔊</button>
+        <button class="icon-btn" id="themeBtn" title="وضع السهرة">🌙</button>
+      </div>
+    </header>
+
+    <!-- Connection banner -->
+    <div class="conn-banner hidden" id="connBanner">جاري إعادة الاتصال بالغرفة…</div>
+
+    <!-- LANDING / JOIN VIEW -->
+    <main id="landingView">
+      <section class="hero">
+        <div>
+          <h1 class="hero-title">بعيدين؟ <span>نفس القعدة!</span></h1>
+          <p class="hero-desc">سوّي غرفة بكود من 4 أرقام، أرسل الرابط لأصحابك على واتساب، وكل واحد يلعب من جواله مجاناً بالكامل (حتى 10 لاعبين).</p>
+
+          <div class="card entry-card">
+            <label class="field-label" for="playerNameInput">اسمك في اللعبة</label>
+            <input id="playerNameInput" class="input" maxlength="18" placeholder="مثلاً: أمين، سارة، يوسف..." autocomplete="off" />
+
+            <div class="entry-actions">
+              <button class="btn btn-coral btn-lg" id="createRoomBtn">✨ غرفة جديدة</button>
+              <button class="btn btn-blue btn-lg" id="toggleJoinBtn">🔑 عندي كود</button>
+            </div>
+
+            <form id="joinForm" class="join-box hidden">
+              <label class="field-label" for="roomCodeInput">كود الغرفة (4 أرقام)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="roomCodeInput" class="input code-input" maxlength="5" inputmode="numeric" placeholder="4829" autocomplete="off" />
+                <button type="submit" class="btn btn-green btn-lg">دخول ←</button>
+              </div>
+            </form>
+            <div class="error-text hidden" id="entryError"></div>
+          </div>
+
+          <div class="free-strip">🎁 6 ألعاب أونلاين مباشرة — بدون دفع، بدون حساب، بدون تحميل تطبيق!</div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="210" cy="130" r="102" fill="rgba(255,255,255,0.12)" />
+            <!-- Dashed connection arcs representing distant friends -->
+            <path d="M90 120 Q210 20 330 120" stroke="#FFD147" stroke-width="3.5" stroke-dasharray="9 7" />
+            <path d="M120 175 Q210 95 300 175" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.7" />
+            <!-- Phone Left -->
+            <g transform="translate(52, 92) rotate(-8)">
+              <rect x="0" y="0" width="76" height="122" rx="14" fill="#181829" stroke="#FFFFFF" stroke-width="3"/>
+              <rect x="7" y="14" width="62" height="92" rx="8" fill="#FF6B4A"/>
+              <circle cx="38" cy="52" r="18" fill="#FAD4B5" stroke="#181829" stroke-width="3"/>
+              <circle cx="32" cy="50" r="2.5" fill="#181829"/><circle cx="44" cy="50" r="2.5" fill="#181829"/>
+              <path d="M31 58 Q38 64 45 58" stroke="#181829" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <rect x="18" y="80" width="40" height="14" rx="7" fill="#FFD147" stroke="#181829" stroke-width="2"/>
+            </g>
+            <!-- Phone Center -->
+            <g transform="translate(170, 56)">
+              <rect x="0" y="0" width="82" height="136" rx="16" fill="#181829" stroke="#FFD147" stroke-width="4"/>
+              <rect x="8" y="16" width="66" height="102" rx="9" fill="#14A06B"/>
+              <path d="M22 44 L30 28 L41 38 L52 28 L60 44 Z" fill="#FFD147" stroke="#181829" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="41" cy="68" r="19" fill="#DDA680" stroke="#181829" stroke-width="3"/>
+              <circle cx="34" cy="66" r="2.5" fill="#181829"/><circle cx="48" cy="66" r="2.5" fill="#181829"/>
+              <path d="M33 74 Q41 82 49 74" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <rect x="17" y="94" width="48" height="14" rx="7" fill="#FFFFFF" stroke="#181829" stroke-width="2"/>
+            </g>
+            <!-- Phone Right -->
+            <g transform="translate(296, 90) rotate(8)">
+              <rect x="0" y="0" width="76" height="122" rx="14" fill="#181829" stroke="#FFFFFF" stroke-width="3"/>
+              <rect x="7" y="14" width="62" height="92" rx="8" fill="#7B4CE2"/>
+              <circle cx="38" cy="52" r="18" fill="#F6C8A4" stroke="#181829" stroke-width="3"/>
+              <circle cx="32" cy="50" r="2.5" fill="#181829"/><circle cx="44" cy="50" r="2.5" fill="#181829"/>
+              <path d="M31 58 Q38 64 45 58" stroke="#181829" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <rect x="18" y="80" width="40" height="14" rx="7" fill="#0E9AA7" stroke="#181829" stroke-width="2"/>
+            </g>
+            <!-- Sparkles -->
+            <circle cx="145" cy="56" r="7" fill="#FFD147" stroke="#181829" stroke-width="2.5"/>
+            <circle cx="278" cy="54" r="6" fill="#FF6B4A" stroke="#181829" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="features-row">
+        <div class="mini-card"><span>🕵️</span><strong>برا السالفة</strong><small>بطاقات سرية على جوال كل لاعب</small></div>
+        <div class="mini-card"><span>🧭</span><strong>جاسوس في المكان</strong><small>أدوار ومكان سري مع مؤقت مباشر</small></div>
+        <div class="mini-card"><span>🧠</span><strong>تحدي المعلومات</strong><small>سباق سرعة حيّ بنقاط فورية</small></div>
+        <div class="mini-card"><span>🚫</span><strong>ممنوع تقولها</strong><small>فريقان وبطاقات متزامنة مباشرة</small></div>
+        <div class="mini-card"><span>🔤</span><strong>إنسان حيوان نبات</strong><small>كل واحد يكتب في جواله بنفس الوقت</small></div>
+        <div class="mini-card"><span>⚖️</span><strong>لو خيّروك ومين فينا</strong><small>تصويت مباشر بنسب حقيقية</small></div>
+      </section>
+    </main>
+
+    <!-- LOBBY VIEW -->
+    <main id="lobbyView" class="hidden">
+      <div class="card lobby-hero">
+        <div>
+          <span class="eyebrow">غرفة اللعب المباشرة</span>
+          <h2 class="lobby-code" id="lobbyCodeText">----</h2>
+          <p class="muted" style="margin:0;">أرسل الرابط لأصدقائك عشان يدخلون مباشرة بدون كتابة الكود!</p>
+        </div>
+        <div class="lobby-share-btns">
+          <button class="btn btn-gold" id="copyInviteBtn">📋 نسخ رابط الدعوة</button>
+          <button class="btn btn-sm" id="leaveRoomBtn">خروج</button>
+        </div>
+      </div>
+
+      <section class="card" style="padding:16px; margin-bottom:18px;">
+        <div class="section-row">
+          <h3 style="margin:0; font-size:18px;">👥 اللاعبون (<span id="lobbyCount">0</span>/10)</h3>
+          <button class="btn btn-sm hidden" id="resetScoresBtn">تصفير النقاط</button>
+        </div>
+        <div id="lobbyPlayers" class="players-grid"></div>
+        <p class="muted" style="font-size:12.5px; margin:10px 0 0;">ملاحظة: في لعبة «ممنوع تقولها» يُقسّم اللاعبون بين الفريق الأزرق 🔵 والبرتقالي 🟠 (اضغط على اسمك لتبديل فريقك).</p>
+      </section>
+
+      <section>
+        <div class="section-row" style="margin-bottom:12px;">
+          <h3 style="margin:0; font-size:22px; font-weight:900;">اختر اللعبة</h3>
+          <span class="eyebrow" id="hostHint"></span>
+        </div>
+        <div id="lobbyGames" class="games-grid"></div>
+      </section>
+    </main>
+
+    <!-- GAME VIEW -->
+    <main id="gameView" class="hidden">
+      <div class="game-topbar">
+        <button class="btn btn-sm hidden" id="backLobbyBtn">→ رجوع للغرفة</button>
+        <div class="game-head-title" id="gameHeadTitle"></div>
+        <button class="btn btn-sm" id="openMiniScoresBtn">🏆</button>
+      </div>
+      <div id="gameStage" class="card game-stage"></div>
+    </main>
+
+    <!-- Reaction bar (visible when inside room) -->
+    <div class="reaction-bar hidden" id="reactionBar">
+      <button data-emoji="😂">😂</button>
+      <button data-emoji="🔥">🔥</button>
+      <button data-emoji="👏">👏</button>
+      <button data-emoji="🤔">🤔</button>
+      <button data-emoji="😱">😱</button>
+      <button data-emoji="🎉">🎉</button>
+    </div>
+  </div>
+
+  <!-- Mini Scores Modal -->
+  <div class="modal-backdrop hidden" id="scoresModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🏆 ترتيب النقاط</h3>
+        <button class="icon-btn" id="closeScoresBtn">✕</button>
+      </div>
+      <div id="scoresModalBody" style="display:grid; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div class="reactions-layer" id="reactionsLayer"></div>
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
